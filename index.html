@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>baby vishvika | The Dream Journal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700;900&family=Gaegu:wght@400;700&family=Reenie+Beanie&display=swap');
+
+        :root {
+            --bg-soft-pink: #fff0f3;
+            --white: #ffffff;
+            --text-dark: #2d2325;
+            --accent-pink: #ff85a1;
+            --accent-gold: #f4d35e;
+            --washi-tape: rgba(255, 133, 161, 0.4);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-soft-pink) 0%, var(--white) 100%);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @media (pointer: coarse) {
+            body { cursor: auto; }
+            #cursor { display: none; }
+        }
+
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+        .font-hand { font-family: 'Reenie Beanie', cursive; }
+        .font-cute { font-family: 'Gaegu', cursive; }
+
+        /* Sparkling Heart Cursor */
+        #cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+        }
+
+        /* Responsive Glass Effect */
+        .glass-sheet {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @media (min-width: 768px) {
+            .glass-sheet { border-radius: 40px; }
+        }
+
+        /* Scalloped Card Aesthetics */
+        .scalloped-card {
+            background: white;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(255, 133, 161, 0.08);
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 20px;
+            will-change: transform, box-shadow;
+        }
+
+        .scalloped-card::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 15px;
+            width: 40px;
+            height: 15px;
+            background: var(--washi-tape);
+            transform: rotate(-3deg);
+            z-index: 10;
+            transition: transform 0.4s ease;
+        }
+
+        @media (min-width: 768px) {
+            .scalloped-card::after { width: 60px; height: 20px; top: -10px; }
+            .scalloped-card { border-radius: 24px; }
+        }
+
+        .scalloped-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(255, 133, 161, 0.2);
+        }
+
+        .scalloped-card:hover::after {
+            transform: rotate(2deg) scale(1.1);
+        }
+
+        /* Section Headings responsive scale */
+        .page-heading {
+            font-size: clamp(2.8rem, 10vw, 10rem);
+            line-height: 0.9;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .section-tag {
+            font-size: clamp(1.2rem, 4vw, 3rem);
+            color: var(--accent-pink);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Image Masking */
+        .img-mask {
+            border-radius: 15px;
+            overflow: hidden;
+            background: #ffe4e9;
+            position: relative;
+        }
+
+        /* Animations */
+        .doodle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            animation: float 10s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        @keyframes float {
+            from { transform: translateY(0) rotate(0); }
+            to { transform: translateY(-30px) rotate(12deg); }
+        }
+
+        /* Typewriter Cursor */
+        .typewriter-cursor::after {
+            content: "|";
+            animation: blink 1s infinite;
+            color: var(--accent-pink);
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-soft-pink); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-pink); border-radius: 10px; border: 2px solid var(--bg-soft-pink); }
+        
+        /* Smooth Mobile Menu */
+        #mobile-menu {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        #mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Custom Cursor -->
+    <div id="cursor">
+        <svg viewBox="0 0 24 24" fill="#ff85a1" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <!-- Responsive Navigation -->
+    <nav class="fixed top-4 left-4 right-4 md:top-6 md:left-8 md:right-8 z-[100] flex justify-between items-center glass-sheet px-5 py-3 md:px-12 md:py-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 md:w-12 md:h-12 bg-pink-400 rounded-full shadow-lg flex items-center justify-center text-white font-cursive text-2xl md:text-3xl">v</div>
+            <span class="font-cursive text-2xl md:text-4xl text-pink-500 font-bold tracking-tight">baby vishvika</span>
+        </div>
+        <div class="hidden lg:flex gap-14 font-bold uppercase tracking-[0.3em] text-[11px] text-gray-400">
+            <a href="#hero" class="hover:text-pink-500 transition-all duration-300">Intro</a>
+            <a href="#chapters" class="hover:text-pink-500 transition-all duration-300">Chapters</a>
+            <a href="#footer" class="hover:text-pink-500 transition-all duration-300">Inscribe</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="hidden sm:inline font-cute text-base opacity-50 italic">est. 2024</span>
+            <button class="lg:hidden text-pink-500 p-2 hover:bg-pink-100 rounded-full transition-colors" onclick="toggleMenu()">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+            <div class="hidden lg:block w-px h-8 bg-pink-200 mx-2"></div>
+            <i data-lucide="sparkles" class="w-5 h-5 text-yellow-400 animate-pulse"></i>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[90] glass-sheet flex flex-col items-center justify-center gap-8 pointer-events-none lg:hidden">
+        <a href="#hero" class="font-cursive text-4xl text-pink-500" onclick="toggleMenu()">Intro</a>
+        <a href="#chapters" class="font-cursive text-4xl text-pink-500" onclick="toggleMenu()">Chapters</a>
+        <a href="#footer" class="font-cursive text-4xl text-pink-500" onclick="toggleMenu()">Inscribe</a>
+        <button class="mt-12 p-4 bg-pink-400 text-white rounded-full shadow-xl" onclick="toggleMenu()">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-32 pb-16 relative overflow-hidden">
+        <i data-lucide="cloud" class="doodle top-32 left-[8%] w-24 h-24 md:w-48 md:h-48 text-blue-100"></i>
+        <i data-lucide="heart" class="doodle bottom-48 right-[12%] w-20 h-20 md:w-32 md:h-32 text-pink-200"></i>
+        <i data-lucide="star" class="doodle top-48 right-[18%] w-12 h-12 md:w-24 md:h-24 text-yellow-200"></i>
+
+        <div class="z-10 w-full max-w-screen-2xl mx-auto">
+            <h2 id="typewriter-hero" class="font-cute text-2xl md:text-5xl text-pink-400 mb-4 min-h-[1.5em] leading-tight"></h2>
+            <h1 class="font-cursive page-heading mb-8 md:mb-14 opacity-0 transform translate-y-16" id="hero-title">baby vishvika</h1>
+            <div class="max-w-3xl mx-auto glass-sheet p-8 md:p-16 opacity-0 transform translate-y-16 shadow-2xl" id="hero-card">
+                <p class="font-cute text-xl md:text-3xl leading-relaxed text-gray-600">
+                    Entering the world with a sparkle, Vishvika turned our everyday into a fairy tale. 
+                    This journal captures the tiny toes, the first giggles, and the unconditional love that defines our universe.
+                </p>
+                <div class="flex justify-center gap-6 md:gap-12 mt-12">
+                    <div class="p-4 bg-white rounded-3xl shadow-md transform hover:rotate-6 transition-transform"><i data-lucide="baby" class="w-8 h-8 text-pink-400"></i></div>
+                    <div class="p-4 bg-white rounded-3xl shadow-md transform hover:-rotate-6 transition-transform"><i data-lucide="toy-brick" class="w-8 h-8 text-blue-300"></i></div>
+                    <div class="p-4 bg-white rounded-3xl shadow-md transform hover:rotate-6 transition-transform"><i data-lucide="candy" class="w-8 h-8 text-yellow-400"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 flex flex-col items-center gap-2 opacity-50">
+            <p class="font-hand text-2xl md:text-3xl">Begin the journey</p>
+            <i data-lucide="chevron-down" class="w-6 h-6 animate-bounce text-pink-300"></i>
+        </div>
+    </section>
+
+    <!-- Chapters Section -->
+    <main id="chapters" class="w-full max-w-[1920px] mx-auto">
+        
+        <!-- Chapter 01 -->
+        <section class="py-24 md:py-48 px-6 md:px-16 lg:px-32">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 border-b-4 border-pink-100 pb-12">
+                <div>
+                    <span class="font-hand section-tag block mb-4">Chapter 01</span>
+                    <h3 class="font-cursive text-5xl md:text-[6rem] typewriter-section leading-tight" data-text="Morning Magic"></h3>
+                </div>
+                <p class="font-cute text-xl md:text-3xl text-gray-400 max-w-md text-right italic leading-snug">The first sunrays kissing our little star.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-16" id="grid-1"></div>
+        </section>
+
+        <!-- Chapter 02 -->
+        <section class="py-24 md:py-48 px-6 md:px-16 lg:px-32 bg-white/50 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row-reverse justify-between items-end mb-20 gap-8 border-b-4 border-pink-100 pb-12">
+                <div class="text-right">
+                    <span class="font-hand section-tag block mb-4">Chapter 02</span>
+                    <h3 class="font-cursive text-5xl md:text-[6rem] typewriter-section leading-tight" data-text="Little Wonders"></h3>
+                </div>
+                <p class="font-cute text-xl md:text-3xl text-gray-400 max-w-md italic leading-snug">Every moment is a new discovery today.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-16" id="grid-2"></div>
+        </section>
+
+        <!-- Chapter 03 -->
+        <section class="py-24 md:py-48 px-6 md:px-16 lg:px-32">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 border-b-4 border-pink-100 pb-12">
+                <div>
+                    <span class="font-hand section-tag block mb-4">Chapter 03</span>
+                    <h3 class="font-cursive text-5xl md:text-[6rem] typewriter-section leading-tight" data-text="Dreamy Nights"></h3>
+                </div>
+                <p class="font-cute text-xl md:text-3xl text-gray-400 max-w-md text-right italic leading-snug">Sleeping under a blanket of stars.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-16" id="grid-3"></div>
+        </section>
+
+        <!-- Chapter 04 -->
+        <section class="py-24 md:py-48 px-6 md:px-16 lg:px-32 bg-pink-50/50">
+            <div class="flex flex-col md:flex-row-reverse justify-between items-end mb-20 gap-8 border-b-4 border-pink-100 pb-12">
+                <div class="text-right">
+                    <span class="font-hand section-tag block mb-4">Chapter 04</span>
+                    <h3 class="font-cursive text-5xl md:text-[6rem] typewriter-section leading-tight" data-text="Family Hugs"></h3>
+                </div>
+                <p class="font-cute text-xl md:text-3xl text-gray-400 max-w-md italic leading-snug">Surrounded by warmth and infinite giggles.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-16" id="grid-4"></div>
+        </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[10000] hidden flex-col justify-center items-center p-6 md:p-12 bg-pink-50/98 backdrop-blur-3xl opacity-0 overflow-y-auto">
+        <button class="absolute top-6 right-6 md:top-12 md:right-12 bg-white border-2 border-pink-200 p-4 rounded-full text-pink-500 hover:scale-110 transition-transform z-[10001] shadow-xl">
+            <i data-lucide="x" class="w-8 h-8 md:w-10 md:h-10"></i>
+        </button>
+        <div class="flex flex-col lg:flex-row items-center gap-8 md:gap-16 max-w-[1600px] w-full">
+            <div class="w-full lg:w-3/5 group">
+                <img id="lightbox-img" class="w-full rounded-[40px] md:rounded-[60px] border-[10px] md:border-[20px] border-white shadow-[0_40px_100px_rgba(255,133,161,0.2)] object-cover max-h-[85vh]" src="">
+            </div>
+            <div class="w-full lg:w-2/5 space-y-6 md:space-y-12 glass-sheet p-8 md:p-20 shadow-2xl">
+                <div>
+                    <h4 id="lb-title" class="font-cursive text-5xl md:text-[5rem] text-pink-500 mb-4 leading-tight"></h4>
+                    <p id="lb-place" class="font-cute text-2xl md:text-4xl text-gray-400"></p>
+                </div>
+                <div class="flex flex-wrap gap-4 md:gap-8">
+                    <div class="bg-pink-100/60 px-6 py-3 rounded-2xl flex items-center gap-3">
+                        <i data-lucide="clock" class="w-6 h-6 text-pink-500"></i>
+                        <span id="lb-time" class="font-bold text-sm md:text-lg"></span>
+                    </div>
+                    <div class="bg-blue-50/60 px-6 py-3 rounded-2xl flex items-center gap-3">
+                        <i data-lucide="camera" class="w-6 h-6 text-blue-400"></i>
+                        <span class="font-bold text-sm md:text-lg uppercase tracking-tighter italic">Archive v.01</span>
+                    </div>
+                </div>
+                <div class="pt-8 md:pt-12 border-t-2 border-pink-100">
+                    <h5 class="font-hand text-3xl md:text-5xl text-gray-400 mb-4">Journal Entry:</h5>
+                    <div id="lb-notes" class="font-hand text-4xl md:text-6xl text-pink-600 leading-snug"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer" class="py-48 md:py-64 text-center relative overflow-hidden px-8">
+        <div class="max-w-screen-xl mx-auto z-10 relative">
+            <h2 class="font-cursive text-6xl md:text-[10rem] text-pink-500 mb-8 tracking-tight">Forever & Always</h2>
+            <p class="font-hand text-4xl md:text-[4.5rem] text-gray-400 max-w-3xl mx-auto leading-tight italic">
+                "Small steps, big dreams, and a heart full of stardust."
+            </p>
+            <div class="mt-20 flex justify-center gap-10">
+                <div class="hover:scale-150 hover:-rotate-12 transition-transform duration-500 cursor-pointer"><i data-lucide="heart" class="w-10 h-10 md:w-20 md:h-20 text-pink-400 fill-pink-400 shadow-pink"></i></div>
+                <div class="hover:scale-150 transition-transform duration-500 cursor-pointer"><i data-lucide="heart" class="w-10 h-10 md:w-20 md:h-20 text-pink-500 fill-pink-500 shadow-pink"></i></div>
+                <div class="hover:scale-150 hover:rotate-12 transition-transform duration-500 cursor-pointer"><i data-lucide="heart" class="w-10 h-10 md:w-20 md:h-20 text-pink-400 fill-pink-400 shadow-pink"></i></div>
+            </div>
+            <p class="mt-32 font-cute text-sm opacity-20 uppercase tracking-[1.5em] font-bold">baby vishvika &middot; Volume 1 &middot; 2024</p>
+        </div>
+        <div class="absolute -bottom-40 -left-40 w-[40rem] h-[40rem] bg-pink-100 rounded-full blur-[150px] opacity-40"></div>
+        <div class="absolute -top-40 -right-40 w-[40rem] h-[40rem] bg-blue-50 rounded-full blur-[150px] opacity-40"></div>
+    </footer>
+
+    <script>
+        // Data Configuration
+        let currentImageNumber = 1;
+        const totalImages = 25;
+
+        const getNextImage = () => {
+            const imgPath = `img${currentImageNumber}.jpeg`;
+            currentImageNumber++;
+            if (currentImageNumber > totalImages) currentImageNumber = 1;
+            return imgPath;
+        };
+
+        const generateSlots = (count) => Array.from({length: count}, (_, i) => ({
+            img: getNextImage(),
+            title: ['Hello!', 'Giggle', 'Wonder', 'Nap Time', 'First Step', 'Cute Pout', 'Starlight', 'Bubble'][i % 8],
+            place: ['The Sunny Porch', 'Toy Castle', 'Garden Path', 'Cloud Bed', 'Living Room', 'The High Chair', 'Moonlit Room', 'Garden'][i % 8],
+            time: `${Math.floor(Math.random()*12)+1}:00 ${['AM','PM'][Math.floor(Math.random()*2)]}`,
+            notes: [`&bull; Today she discovered a new favorite toy.`, `&bull; Her laughter is the best melody we've heard.`]
+        }));
+
+        const dataSets = [
+            { grid: 'grid-1', data: [
+                { img: getNextImage(), title: 'Golden Morning', place: 'Sunlit Window', time: '08:00 AM', notes: ['&bull; Stretching like a tiny flower today.', '&bull; She has the cutest little yawn!'] },
+                { img: getNextImage(), title: 'Sleepy Head', place: 'Nursery', time: '02:30 PM', notes: ['&bull; Dreaming of magical candy mountains.', '&bull; A tiny princess in deep slumber.'] },
+                { img: getNextImage(), title: 'Wide Eyes', place: 'Reading Room', time: '11:00 AM', notes: ['&bull; Discovering a world of bright colors.', '&bull; So much wonder in those eyes!'] },
+                ...generateSlots(5)
+            ]},
+            { grid: 'grid-2', data: generateSlots(8) },
+            { grid: 'grid-3', data: generateSlots(8) },
+            { grid: 'grid-4', data: generateSlots(3) }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            gsap.registerPlugin(ScrollTrigger, TextPlugin);
+            initCursor();
+            renderGallery();
+            animateHero();
+            initTypewriterScroll();
+        });
+
+        function renderGallery() {
+            dataSets.forEach(set => {
+                const grid = document.getElementById(set.grid);
+                set.data.forEach((item, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'scalloped-card p-6 md:p-8 group cursor-pointer';
+                    card.onclick = () => openLightbox(item);
+                    card.innerHTML = `
+                        <div class="img-mask mb-6 md:mb-8 shadow-inner">
+                            <img src="${item.img}" class="w-full h-full object-cover aspect-[3/4] transition-transform duration-1000 group-hover:scale-110" loading="lazy">
+                            <div class="absolute inset-0 bg-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        </div>
+                        <div class="space-y-3 md:space-y-4">
+                            <div class="flex justify-between items-center gap-4">
+                                <h4 class="font-cursive text-3xl md:text-5xl text-pink-500 group-hover:translate-x-2 transition-transform duration-500 truncate">${item.title}</h4>
+                                <span class="bg-pink-100 px-3 py-1 rounded-full text-[10px] font-bold text-pink-500 uppercase tracking-widest whitespace-nowrap shadow-sm">${item.time}</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-400 text-xs md:text-sm font-bold opacity-70">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span class="truncate">${item.place}</span>
+                            </div>
+                            <p class="font-hand text-2xl md:text-3xl text-gray-500 italic pt-4 border-t-2 border-pink-50 line-clamp-1 group-hover:line-clamp-none transition-all duration-700 ease-in-out">${item.notes[0]}</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            });
+            lucide.createIcons();
+
+            gsap.utils.toArray(".scalloped-card").forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: { 
+                        trigger: card, 
+                        start: "top 95%",
+                        toggleActions: "play none none none" 
+                    },
+                    y: 60, 
+                    opacity: 0, 
+                    scale: 0.9, 
+                    duration: 1.4, 
+                    ease: "power4.out", 
+                    delay: (i % 4) * 0.15
+                });
+            });
+        }
+
+        function initCursor() {
+            const cursor = document.getElementById('cursor');
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, { 
+                    x: e.clientX, 
+                    y: e.clientY, 
+                    duration: 0.15,
+                    ease: "power2.out"
+                });
+            });
+            document.querySelectorAll('a, button, .scalloped-card').forEach(el => {
+                el.addEventListener('mouseenter', () => gsap.to(cursor, { scale: 2.2, rotate: 20, duration: 0.4, ease: "back.out(1.7)" }));
+                el.addEventListener('mouseleave', () => gsap.to(cursor, { scale: 1, rotate: 0, duration: 0.4, ease: "back.out(1.7)" }));
+            });
+        }
+
+        function animateHero() {
+            const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+            tl.to("#typewriter-hero", { opacity: 1, text: "The magic is in the smallest smiles...", duration: 2.8, ease: "none" })
+              .to("#hero-title", { opacity: 1, y: 0, duration: 1.8 }, "-=0.8")
+              .to("#hero-card", { opacity: 1, y: 0, duration: 1.5 }, "-=1.2");
+        }
+
+        function initTypewriterScroll() {
+            gsap.utils.toArray(".typewriter-section").forEach(el => {
+                const text = el.getAttribute('data-text');
+                gsap.to(el, {
+                    scrollTrigger: { trigger: el, start: "top 85%" },
+                    text: text, duration: 2.5, ease: "power2.inOut"
+                });
+            });
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isActive = menu.classList.toggle('active');
+            menu.style.pointerEvents = isActive ? 'auto' : 'none';
+        }
+
+        function openLightbox(data) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = data.img;
+            document.getElementById('lb-title').innerText = data.title;
+            document.getElementById('lb-place').innerText = data.place;
+            document.getElementById('lb-time').innerText = data.time;
+            document.getElementById('lb-notes').innerHTML = data.notes.map(n => `<p class="mb-3">${n}</p>`).join('');
+
+            lb.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            gsap.to(lb, { opacity: 1, duration: 0.7, ease: "power4.out" });
+            gsap.from("#lightbox-img", { scale: 0.85, opacity: 0, duration: 0.9, ease: "expo.out" });
+            gsap.from("#lightbox .glass-sheet", { x: 50, opacity: 0, duration: 0.8, delay: 0.2, ease: "expo.out" });
+            
+            lucide.createIcons();
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            document.body.style.overflow = 'auto';
+            gsap.to(lb, { opacity: 0, duration: 0.5, ease: "power4.in", onComplete: () => lb.style.display = 'none' });
+        }
+
+        // Particle Trail Sparkles
+        document.addEventListener('mousemove', (e) => {
+            if (window.matchMedia("(pointer: coarse)").matches) return;
+            if (Math.random() < 0.12) {
+                const spark = document.createElement('div');
+                spark.className = 'fixed pointer-events-none text-pink-300 z-[99998] text-sm select-none';
+                spark.innerHTML = Math.random() > 0.6 ? '✨' : '💖';
+                spark.style.left = e.clientX + 'px';
+                spark.style.top = e.clientY + 'px';
+                document.body.appendChild(spark);
+                
+                gsap.to(spark, { 
+                    y: -80, 
+                    x: (Math.random()-0.5)*80, 
+                    scale: 0.2,
+                    opacity: 0, 
+                    duration: 1.5, 
+                    ease: "power1.out",
+                    onComplete: () => spark.remove() 
+                });
+            }
+        });
+    </script>
+</body>
+</html>
